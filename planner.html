@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ابن مكتبك بنفسك — حلمي للأثاث</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f4f5;color:#111827;-webkit-text-size-adjust:100%}
+  header{background:#111827;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header a{color:#fbbf24;text-decoration:none;font-size:13px;font-weight:700}
+  .wrap{max-width:760px;margin:0 auto;padding:14px}
+  h1{font-size:18px;margin:6px 0 4px}
+  p.sub{margin:0 0 14px;color:#4b5563;font-size:13px;line-height:1.7}
+  .panel{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin-bottom:12px}
+  .panel h2{font-size:14px;margin:0 0 10px;color:#111827}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  .fld{display:flex;flex-direction:column;gap:4px;flex:1 1 120px;min-width:110px}
+  .fld label{font-size:11.5px;color:#6b7280;font-weight:700}
+  .fld input,.fld select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #d1d5db;border-radius:10px;background:#fff;width:100%}
+  button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:#f59e0b;color:#111827;cursor:pointer}
+  button.ghost{background:#eef2f7;color:#111827}
+  button.sm{padding:6px 9px;font-size:12px}
+  #stageBox{position:relative;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px;overflow:hidden}
+  #stage{position:relative;margin:0 auto;background:#fafafa;border:2px solid #111827;border-radius:6px;touch-action:none;overflow:hidden}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(#eceff3 1px,transparent 1px),linear-gradient(90deg,#eceff3 1px,transparent 1px);background-size:50px 50px;opacity:.7;pointer-events:none}
+  .item{position:absolute;background:rgba(245,158,11,.18);border:2px solid #b45309;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:700;color:#7c2d12;line-height:1.2;padding:2px;cursor:grab;touch-action:none;user-select:none}
+  .item.sel{border-color:#111827;box-shadow:0 0 0 3px rgba(17,24,39,.15)}
+  .item.bad{background:rgba(220,38,38,.18);border-color:#dc2626;color:#991b1b}
+  .door,.win{position:absolute;background:#111827}
+  .win{background:#93c5fd;border:1px solid #3b82f6}
+  .clear{position:absolute;background:rgba(59,130,246,.10);border:1px dashed #93c5fd;border-radius:4px;pointer-events:none}
+  .lbl{position:absolute;font-size:10px;color:#6b7280;pointer-events:none}
+  #msg{margin-top:10px;font-size:13px;line-height:1.7;font-weight:700;min-height:22px}
+  #msg.bad{color:#b91c1c}
+  #msg.ok{color:#047857}
+  .empty{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px;font-size:13px;line-height:1.8}
+  .need{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  @media(max-width:430px){.need{grid-template-columns:1fr}.wrap{padding:10px}}
+  .need li{background:#f9fafb;border:1px solid #e5e7eb;border-radius:9px;padding:7px 9px;font-size:12px;color:#374151}
+  .hint{font-size:11.5px;color:#6b7280;margin-top:6px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<header><b>حلمي للأثاث المكتبي والطبي</b><a href="index.html">رجوع للمتجر</a></header>
+<div class="wrap">
+  <h1>ابن مكتبك بنفسك</h1>
+  <p class="sub">اكتب مقاس الأوضة، وحدد مكان الباب والشباك، وبعدين حط قطع حلمي جوه الرسمة بالمقاس الحقيقي. الرسمة من فوق بمقياس رسم، وبتقولك على طول لو حاجة مش داخلة أو متداخلة.</p>
+
+  <div class="panel">
+    <h2>الاوضة</h2>
+    <div class="row">
+      <div class="fld"><label for="rw">العرض (سم)</label><input id="rw" type="number" inputmode="numeric" min="150" max="2000" step="10" value="300"></div>
+      <div class="fld"><label for="rl">الطول (سم)</label><input id="rl" type="number" inputmode="numeric" min="150" max="2000" step="10" value="400"></div>
+      <div class="fld"><button class="ghost" id="apply">ارسم</button></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>الباب والشباك</h2>
+    <div class="row">
+      <div class="fld"><label for="dwall">الباب على</label><select id="dwall"><option value="s">الحيط اللي قصادك (تحت)</option><option value="n">الحيط اللي وراك (فوق)</option><option value="e">يمين</option><option value="w">شمال</option></select></div>
+      <div class="fld"><label for="dpos">مكان الباب (سم من الطرف)</label><input id="dpos" type="number" inputmode="numeric" min="0" step="10" value="40"></div>
+      <div class="fld"><label for="dwd">عرض الباب (سم)</label><input id="dwd" type="number" inputmode="numeric" min="60" step="5" value="90"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="fld"><label for="wwall">الشباك على</label><select id="wwall"><option value="n">الحيط اللي وراك (فوق)</option><option value="s">الحيط اللي قصادك (تحت)</option><option value="e">يمين</option><option value="w">شمال</option></select></div>
+      <div class="fld"><label for="wpos">مكان الشباك (سم من الطرف)</label><input id="wpos" type="number" inputmode="numeric" min="0" step="10" value="120"></div>
+      <div class="fld"><label for="wwd">عرض الشباك (سم)</label><input id="wwd" type="number" inputmode="numeric" min="40" step="10" value="120"></div>
+    </div>
+    <div class="hint">مساحة الباب (٩٠ سم قصاده) بتتحسب لوحدها، ولو حطيت قطعة فيها بتظهرلك تحذير.</div>
+  </div>
+
+  <div class="panel" id="stageBox">
+    <div id="stage"><div class="grid"></div></div>
+    <div id="msg"></div>
+    <div class="bar">
+      <button class="ghost sm" id="rot">لف القطعة المختارة ٩٠°</button>
+      <button class="ghost sm" id="del">شيل القطعة المختارة</button>
+      <button class="ghost sm" id="clear">فضّي الرسمة</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قطع حلمي</h2>
+    <div class="empty" id="empty">
+      مكتبة القطع بتتحط بمقاسات حلمي الحقيقية (العرض × العمق بالسنتيمتر). لحد ما المقاسات توصل، مفيش قطعة بتتحط في الرسمة، لأننا مش بنخمّن مقاس.
+    </div>
+    <ul class="need" id="needList"></ul>
+  </div>
+</div>
+<script>
+// مقاسات القطع الحقيقية. كل قطعة لازم يكون عندها عرض وعمق بالسنتيمتر من حلمي.
+// لحد ما المقاسات توصل، السطر بيفضل فاضي ومافيش قطعة بتظهر في الرسمة.
+var PLAN_ITEMS = [
+  // {id:'k2', name:'طقم مكتب مدير', w:0, d:0, h:0}
+];
+
+var NEED = [
+  'طقم مكتب مدير (مكتب + كرسي + ٢ زوار)',
+  'مكتب مدير — العرض × العمق × الارتفاع',
+  'كرسي مدير — قطر القاعدة',
+  'كرسي زائر — قطر القاعدة',
+  'مكتب موظف / ووركستيشن — العرض × العمق',
+  'حاجز الووركستيشن — الطول',
+  'ترابيزة اجتماعات ٨ مقاعد — الطول × العرض',
+  'ترابيزة اجتماعات ٢٠ مقعد — الطول × العرض',
+  'كرسي مدرج / قاعة مؤتمرات — العرض × العمق',
+  'كنبة استقبال ٢ مقعد / ٣ مقعد — الطول × العمق',
+  'استقبال — الطول × العمق × الارتفاع',
+  'دولاب / خزانة ملفات — العرض × العمق × الارتفاع',
+  'رفوف — العرض × العمق',
+  'مسافة اللف حول المكتب اللي بتفضّلها'
+];
+
+var st = {L:400, W:300, items:[], sel:null, door:{wall:'s', pos:40, w:90}, win:{wall:'n', pos:120, w:120}};
+var stage = document.getElementById('stage');
+var msg = document.getElementById('msg');
+
+function px(){ // بكسل لكل سنتيمتر
+  var box = document.getElementById('stageBox');
+  var avail = Math.min(box.clientWidth - 24, 700);
+  return avail / st.L;
+}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+function draw(){
+  var s = px();
+  var H = st.W * s;
+  stage.style.width = (st.L * s) + 'px';
+  stage.style.height = H + 'px';
+  // امسح كل حاجة ما عدا الشبكة
+  Array.prototype.slice.call(stage.children).forEach(function(el){
+    if(!el.classList.contains('grid')) stage.removeChild(el);
+  });
+  // الباب
+  var d = st.door, dw = d.w * s;
+  var de = document.createElement('div'); de.className='door';
+  if(d.wall==='s'||d.wall==='n'){
+    de.style.width = dw+'px'; de.style.height='7px';
+    de.style.left = (clamp(d.pos,0,st.L-d.w) * s)+'px';
+    de.style[d.wall==='s'?'bottom':'top']='-4px';
+  } else {
+    de.style.height = dw+'px'; de.style.width='7px';
+    de.style.top = (clamp(d.pos,0,st.W-d.w) * s)+'px';
+    de.style[d.wall==='e'?'right':'left']='-4px';
+  }
+  stage.appendChild(de);
+  // مساحة الباب
+  var c = document.createElement('div'); c.className='clear';
+  var cd = 90 * s;
+  if(d.wall==='s'){ c.style.width=dw+'px'; c.style.height=cd+'px'; c.style.left=(clamp(d.pos,0,st.L-d.w)*s)+'px'; c.style.bottom='0'; }
+  if(d.wall==='n'){ c.style.width=dw+'px'; c.style.height=cd+'px'; c.style.left=(clamp(d.pos,0,st.L-d.w)*s)+'px'; c.style.top='0'; }
+  if(d.wall==='e'){ c.style.height=dw+'px'; c.style.width=cd+'px'; c.style.top=(clamp(d.pos,0,st.W-d.w)*s)+'px'; c.style.right='0'; }
+  if(d.wall==='w'){ c.style.height=dw+'px'; c.style.width=cd+'px'; c.style.top=(clamp(d.pos,0,st.W-d.w)*s)+'px'; c.style.left='0'; }
+  stage.appendChild(c);
+  // الشباك
+  var w = st.win, ww = w.w * s;
+  var we = document.createElement('div'); we.className='win';
+  if(w.wall==='s'||w.wall==='n'){
+    we.style.width = ww+'px'; we.style.height='7px';
+    we.style.left = (clamp(w.pos,0,st.L-w.w)*s)+'px';
+    we.style[w.wall==='s'?'bottom':'top']='-4px';
+  } else {
+    we.style.height = ww+'px'; we.style.width='7px';
+    we.style.top = (clamp(w.pos,0,st.W-w.w)*s)+'px';
+    we.style[w.wall==='e'?'right':'left']='-4px';
+  }
+  stage.appendChild(we);
+  // القطع
+  st.items.forEach(function(it){
+    var wcm = it.rot ? it.d : it.w, dcm = it.rot ? it.w : it.d;
+    var el = document.createElement('div');
+    el.className = 'item' + (st.sel===it.id?' sel':'') + (it.bad?' bad':'');
+    el.style.left = (it.x*s)+'px'; el.style.top = (it.y*s)+'px';
+    el.style.width = (wcm*s)+'px'; el.style.height = (dcm*s)+'px';
+    el.textContent = it.name;
+    el.dataset.id = it.id;
+    el.addEventListener('pointerdown', startDrag);
+    stage.appendChild(el);
+  });
+  check();
+}
+
+function rectOf(it){
+  var wcm = it.rot ? it.d : it.w, dcm = it.rot ? it.w : it.d;
+  return {x1:it.x, y1:it.y, x2:it.x+wcm, y2:it.y+dcm};
+}
+function overlap(a,b){ return a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2; }
+
+function doorZone(){
+  var d = st.door, deep = Math.min(90, st.W);
+  if(d.wall==='s') return {x1:d.pos, y1:st.W-deep, x2:d.pos+d.w, y2:st.W};
+  if(d.wall==='n') return {x1:d.pos, y1:0, x2:d.pos+d.w, y2:deep};
+  if(d.wall==='e') return {x1:st.L-deep, y1:d.pos, x2:st.L, y2:d.pos+d.w};
+  return {x1:0, y1:d.pos, x2:deep, y2:d.pos+d.w};
+}
+
+function check(){
+  var problems = [];
+  var zone = doorZone();
+  st.items.forEach(function(it){ it.bad = false; });
+  st.items.forEach(function(it){
+    var r = rectOf(it);
+    var wcm = it.rot ? it.d : it.w, dcm = it.rot ? it.w : it.d;
+    if(r.x1 < 0 || r.y1 < 0 || r.x2 > st.L || r.y2 > st.W){
+      it.bad = true;
+      problems.push(it.name + ': مش داخلة في الأوضة بمقاسها ده.');
+    }
+    st.items.forEach(function(o){
+      if(o.id === it.id) return;
+      if(overlap(r, rectOf(o))){ it.bad = true; o.bad = true; }
+    });
+    if(overlap(r, zone)){ problems.push(it.name + ': واقفة قصاد الباب، سيب مساحة ٩٠ سم.'); }
+  });
+  var dup = {};
+  st.items.forEach(function(it){ var r = rectOf(it);
+    st.items.forEach(function(o){ if(o.id!==it.id && overlap(r, rectOf(o))){ var k=[it.id,o.id].sort().join('|'); dup[k]=1; }});
+  });
+  var keys = Object.keys(dup);
+  if(keys.length) problems.push('في قطع متداخلة، زوّق واحدة منهم.');
+  if(!st.items.length){
+    msg.className=''; msg.textContent = 'الرسمة جاهزة. أول ما المقاسات توصل، القطع هتظهر هنا وتحطها بصباعك.';
+  } else if(problems.length){
+    msg.className='bad'; msg.textContent = problems.join(' ');
+  } else {
+    msg.className='ok'; msg.textContent = 'تمام، كل القطع داخلة وفي مكانها.';
+  }
+  // اعادة رسم اللون
+  Array.prototype.slice.call(stage.querySelectorAll('.item')).forEach(function(el){
+    var it = st.items.filter(function(i){return i.id===el.dataset.id})[0];
+    if(it && it.bad) el.classList.add('bad'); else el.classList.remove('bad');
+  });
+}
+
+var drag = null;
+function startDrag(e){
+  var id = e.currentTarget.dataset.id;
+  var it = st.items.filter(function(i){return i.id===id})[0];
+  if(!it) return;
+  st.sel = id;
+  var s = px();
+  drag = {id:id, dx: e.clientX - it.x*s, dy: e.clientY - it.y*s, s:s};
+  e.currentTarget.setPointerCapture(e.pointerId);
+  e.currentTarget.addEventListener('pointermove', onDrag);
+  e.currentTarget.addEventListener('pointerup', endDrag);
+  e.currentTarget.addEventListener('pointercancel', endDrag);
+  draw();
+}
+function onDrag(e){
+  if(!drag) return;
+  var it = st.items.filter(function(i){return i.id===drag.id})[0];
+  if(!it) return;
+  it.x = clamp((e.clientX - drag.dx)/drag.s, 0, st.L - (it.rot?it.d:it.w));
+  it.y = clamp((e.clientY - drag.dy)/drag.s, 0, st.W - (it.rot?it.w:it.d));
+  var s = drag.s;
+  var el = stage.querySelector('.item[data-id="'+it.id+'"]');
+  if(el){ el.style.left=(it.x*s)+'px'; el.style.top=(it.y*s)+'px'; }
+}
+function endDrag(e){
+  if(!drag) return;
+  var el = e.currentTarget;
+  el.removeEventListener('pointermove', onDrag);
+  el.removeEventListener('pointerup', endDrag);
+  el.removeEventListener('pointercancel', endDrag);
+  drag = null;
+  draw();
+}
+
+function addItem(it){
+  st.items.push({id:it.id, name:it.name, w:it.w, d:it.d, x:20, y:20, rot:false});
+  st.sel = it.id;
+  draw();
+}
+
+document.getElementById('apply').onclick = function(){
+  st.L = clamp(parseInt(document.getElementById('rl').value,10)||400, 150, 2000);
+  st.W = clamp(parseInt(document.getElementById('rw').value,10)||300, 150, 2000);
+  draw();
+};
+['dwall','dpos','dwd'].forEach(function(k){
+  document.getElementById(k).oninput = function(){
+    st.door.wall = document.getElementById('dwall').value;
+    st.door.pos = parseInt(document.getElementById('dpos').value,10)||0;
+    st.door.w = parseInt(document.getElementById('dwd').value,10)||90;
+    draw();
+  };
+});
+['wwall','wpos','wwd'].forEach(function(k){
+  document.getElementById(k).oninput = function(){
+    st.win.wall = document.getElementById('wwall').value;
+    st.win.pos = parseInt(document.getElementById('wpos').value,10)||0;
+    st.win.w = parseInt(document.getElementById('wwd').value,10)||120;
+    draw();
+  };
+});
+document.getElementById('rot').onclick = function(){
+  var it = st.items.filter(function(i){return i.id===st.sel})[0];
+  if(!it) return; it.rot = !it.rot; draw();
+};
+document.getElementById('del').onclick = function(){
+  st.items = st.items.filter(function(i){return i.id!==st.sel});
+  st.sel = null; draw();
+};
+document.getElementById('clear').onclick = function(){ st.items=[]; st.sel=null; draw(); };
+window.addEventListener('resize', draw);
+
+// المكتبة
+(function(){
+  var lib = document.getElementById('lib');
+  if(PLAN_ITEMS.length){
+    document.getElementById('empty').style.display='none';
+  }
+  document.getElementById('needList').innerHTML = NEED.map(function(n){return '<li>'+n+'</li>'}).join('');
+})();
+draw();
+</script>
+<footer style="background:#111827;color:#fff;margin-top:18px;padding:14px;font-size:13px;line-height:2"><div style="max-width:760px;margin:0 auto"><b>للتواصل</b><br><a style="color:#fbbf24;text-decoration:none" href="https://www.facebook.com/ahmedhelmy4343" target="_blank" rel="noopener">صفحة حلمي للأثاث على فيسبوك</a><br><a style="color:#fff" href="tel:+201012590090" dir="ltr">01012590090</a> · <a style="color:#fff" href="tel:+201069344567" dir="ltr">01069344567</a><br><span style="font-size:12px;color:#cbd5e1">للمزيد من الاستفسارات أو الشكاوي</span></div></footer></body>
+</html>
